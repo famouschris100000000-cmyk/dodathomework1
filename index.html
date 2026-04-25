@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinDrop Pro - Windows Games and Utilities Hub (Demo)</title>
+  <style>
+    :root {
+      --bg-1: #05121d;
+      --bg-2: #0a2b41;
+      --bg-3: #18486a;
+      --panel: rgba(10, 27, 42, 0.84);
+      --panel-border: rgba(170, 220, 255, 0.2);
+      --text: #ecf8ff;
+      --muted: #a8c7dd;
+      --brand-1: #38c5ff;
+      --brand-2: #88e7ff;
+      --good: #2ad38d;
+      --warn: #ffd36f;
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --space: 16px;
+      --font-main: "Segoe UI", "Tahoma", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 10%, rgba(56, 197, 255, 0.28), transparent 40%),
+        radial-gradient(circle at 92% 0%, rgba(136, 231, 255, 0.2), transparent 34%),
+        linear-gradient(140deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      filter: blur(54px);
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 18s linear infinite alternate;
+      background: radial-gradient(circle, rgba(56, 197, 255, 0.7), transparent 60%);
+      top: 30%;
+      left: -120px;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(180px, -120px);
+      }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, 95vw);
+      margin: 0 auto;
+      padding: 20px 0 52px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      background: rgba(7, 19, 31, 0.82);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(56, 197, 255, 0.9), rgba(136, 231, 255, 0.7));
+      color: #022337;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 150ms ease, filter 150ms ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary {
+      color: #06253a;
+      background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+      box-shadow: 0 10px 22px rgba(56, 197, 255, 0.32);
+    }
+
+    .btn-outline {
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero {
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(11, 28, 43, 0.9), rgba(15, 50, 74, 0.85));
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -120px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(136, 231, 255, 0.38), transparent 68%);
+      pointer-events: none;
+    }
+
+    .pill {
+      width: fit-content;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--brand-2);
+      border: 1px solid rgba(136, 231, 255, 0.44);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(56, 197, 255, 0.12);
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 2.8vw, 3rem);
+      line-height: 1.1;
+      max-width: 22ch;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      max-width: 76ch;
+      line-height: 1.55;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .panel {
+      margin-top: 16px;
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.7fr 0.7fr auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(1, 12, 20, 0.58);
+      color: var(--text);
+      padding: 10px 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: rgba(136, 231, 255, 0.74);
+      box-shadow: 0 0 0 3px rgba(136, 231, 255, 0.16);
+    }
+
+    .tabs {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+
+    .tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab.active {
+      background: rgba(56, 197, 255, 0.24);
+      border-color: rgba(136, 231, 255, 0.6);
+      color: #d5f5ff;
+    }
+
+    .meta-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .cards {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(5, 18, 30, 0.8);
+      transition: transform 180ms ease, border-color 180ms ease;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 330px;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(136, 231, 255, 0.65);
+    }
+
+    .cover {
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #d7f7ff;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(135deg, rgba(56, 197, 255, 0.35), rgba(8, 26, 40, 0.74));
+      position: relative;
+    }
+
+    .cover small {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.34);
+    }
+
+    .body {
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 8px;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #d4ebff;
+    }
+
+    .sys {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: grid;
+      gap: 3px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .btn-mini {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: filter 140ms ease, transform 140ms ease;
+    }
+
+    .btn-mini:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .btn-fake {
+      background: rgba(42, 211, 141, 0.16);
+      border: 1px solid rgba(42, 211, 141, 0.56);
+      color: #c8ffe3;
+    }
+
+    .btn-info {
+      background: rgba(255, 211, 111, 0.16);
+      border: 1px solid rgba(255, 211, 111, 0.58);
+      color: #ffe8ac;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+    }
+
+    .extra {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 12px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .row {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .row small {
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .status {
+      font-size: 0.74rem;
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+    }
+
+    .status.ok {
+      color: #c9ffe2;
+      border-color: rgba(42, 211, 141, 0.58);
+      background: rgba(42, 211, 141, 0.16);
+    }
+
+    .status.warn {
+      color: #ffe8ac;
+      border-color: rgba(255, 211, 111, 0.56);
+      background: rgba(255, 211, 111, 0.16);
+    }
+
+    .mode-pill {
+      font-size: 0.74rem;
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #d9efff;
+      white-space: nowrap;
+    }
+
+    .mega-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+    }
+
+    .queue-wrap {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .queue-item {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 9px 10px;
+      font-size: 0.86rem;
+      color: #e8f6ff;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .queue-status {
+      color: #b7d8ec;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .multi-columns {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .compact-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .compact-item {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px;
+    }
+
+    .compact-item b {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .compact-item small {
+      color: var(--muted);
+    }
+
+    .lobby-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .leaderboard {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    .leaderboard th,
+    .leaderboard td {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 6px;
+      text-align: left;
+    }
+
+    .leaderboard th {
+      color: #d7efff;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .faq-content {
+      display: none;
+      padding: 0 12px 12px;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 0.92rem;
+    }
+
+    .faq-item.open .faq-content {
+      display: block;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      background: rgba(0, 0, 0, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(460px, 94vw);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      background: rgba(3, 18, 31, 0.95);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-1), var(--brand-2));
+      transition: width 220ms ease;
+    }
+
+    .modal-line {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      background: rgba(2, 17, 29, 0.95);
+      border: 1px solid rgba(136, 231, 255, 0.6);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      max-width: min(90vw, 420px);
+      font-size: 0.9rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .desktop-shell {
+      width: min(1320px, 97vw);
+      margin: 0 auto;
+      padding: 14px 0 16px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wallpaper-icons {
+      position: fixed;
+      left: 16px;
+      top: 22px;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .desktop-icon {
+      width: 72px;
+      text-align: center;
+      color: #e9f6ff;
+      font-size: 0.72rem;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    .desktop-icon span {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 6px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #02263c;
+      background: linear-gradient(140deg, #86e8ff, #3bc8ff);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.26);
+    }
+
+    .window-frame {
+      border: 1px solid rgba(214, 239, 255, 0.38);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(7, 24, 37, 0.78);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      min-height: calc(100vh - 92px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .window-titlebar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 12px;
+      background: linear-gradient(180deg, rgba(179, 225, 255, 0.2), rgba(130, 198, 236, 0.08));
+      border-bottom: 1px solid rgba(230, 245, 255, 0.28);
+      user-select: none;
+    }
+
+    .title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #daf2ff;
+      font-weight: 600;
+    }
+
+    .title-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #58d4ff, #99ebff);
+      color: #06314c;
+    }
+
+    .title-controls {
+      display: flex;
+      gap: 2px;
+    }
+
+    .title-btn {
+      width: 42px;
+      height: 30px;
+      border: 0;
+      color: #ddf3ff;
+      background: transparent;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .title-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .title-btn.close:hover {
+      background: #c42b1c;
+      color: #fff;
+    }
+
+    .window-body {
+      display: grid;
+      grid-template-columns: 218px 1fr;
+      min-height: 0;
+    }
+
+    .sidebar {
+      border-right: 1px solid rgba(220, 240, 255, 0.16);
+      background: rgba(10, 29, 44, 0.9);
+      padding: 12px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .side-header {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #b8dbef;
+      margin: 6px 4px;
+    }
+
+    .side-item {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e7f7ff;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .side-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #6edfff;
+      box-shadow: 0 0 0 3px rgba(110, 223, 255, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .side-item.active {
+      border-color: rgba(136, 231, 255, 0.66);
+      background: rgba(56, 197, 255, 0.19);
+    }
+
+    .content-area {
+      overflow: auto;
+      padding: 0 10px 8px;
+    }
+
+    .window-body .shell {
+      width: min(1200px, 100%);
+      padding: 10px 8px 20px;
+    }
+
+    .window-body .topbar {
+      position: static;
+      top: auto;
+      background: rgba(8, 22, 35, 0.86);
+      margin-bottom: 14px;
+    }
+
+    .taskbar {
+      border: 1px solid rgba(233, 245, 255, 0.22);
+      border-radius: 14px;
+      height: 50px;
+      background: rgba(7, 24, 36, 0.8);
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      position: relative;
+    }
+
+    .task-left,
+    .task-center,
+    .task-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-left {
+      justify-self: start;
+    }
+
+    .task-center {
+      justify-self: center;
+    }
+
+    .task-right {
+      justify-self: end;
+    }
+
+    .start-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(130deg, #5bd4ff, #95ecff);
+      color: #04304a;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .task-app {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e8f8ff;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .task-app.active {
+      border-color: rgba(136, 231, 255, 0.7);
+      box-shadow: inset 0 -2px 0 #81e4ff;
+    }
+
+    .task-clock {
+      font-size: 0.82rem;
+      color: #def3ff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 6px 10px;
+      min-width: 104px;
+      text-align: center;
+    }
+
+    .start-menu {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%) scale(0.98);
+      width: min(520px, 94vw);
+      border: 1px solid rgba(229, 243, 255, 0.28);
+      border-radius: 16px;
+      background: rgba(10, 28, 42, 0.88);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 28px 48px rgba(0, 0, 0, 0.36);
+      padding: 14px;
+      z-index: 7;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+
+    .start-menu.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .start-head {
+      font-weight: 700;
+      color: #dff3ff;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .start-tile {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #eaf7ff;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1000px) {
+      .window-body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .extra {
+        grid-template-columns: 1fr;
+      }
+
+      .mega-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .multi-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .toolbar .btn {
+        flex: 1;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .desktop-shell {
+        width: 99vw;
+        padding-top: 6px;
+      }
+
+      .window-frame {
+        border-radius: 10px;
+      }
+
+      .taskbar {
+        height: 46px;
+        padding: 0 8px;
+      }
+
+      .task-app:nth-child(n + 4) {
+        display: none;
+      }
+
+      .wallpaper-icons {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="wallpaper-icons">
+    <div class="desktop-icon"><span>W</span>WinDrop</div>
+    <div class="desktop-icon"><span>R</span>Recycle</div>
+    <div class="desktop-icon"><span>N</span>Network</div>
+  </div>
+
+  <div class="desktop-shell">
+    <section class="window-frame">
+      <div class="window-titlebar">
+        <div class="title-left">
+          <div class="title-badge">W</div>
+          <div>WinDrop Pro - Windows 11 Desktop (Demo)</div>
+        </div>
+        <div class="title-controls">
+          <button class="title-btn" aria-label="Minimize">_</button>
+          <button class="title-btn" aria-label="Maximize">[ ]</button>
+          <button class="title-btn close" aria-label="Close">X</button>
+        </div>
+      </div>
+
+      <div class="window-body">
+        <aside class="sidebar">
+          <div class="side-header">Pinned</div>
+          <div class="side-item active"><span class="side-dot"></span>Home</div>
+          <div class="side-item"><span class="side-dot"></span>Gaming</div>
+          <div class="side-item"><span class="side-dot"></span>Apps</div>
+          <div class="side-item"><span class="side-dot"></span>Library</div>
+          <div class="side-item"><span class="side-dot"></span>Downloads</div>
+          <div class="side-header">System</div>
+          <div class="side-item"><span class="side-dot"></span>Settings</div>
+          <div class="side-item"><span class="side-dot"></span>Windows Update</div>
+        </aside>
+
+        <div class="content-area">
+          <main class="shell">
+            <header class="topbar">
+              <div class="brand">
+                <div class="logo">W</div>
+                <div class="brand-text"><b>WinDrop Pro</b> - Free Demo Download Hub (Windows)</div>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-primary" id="copyPageLink">Copy Public Link</button>
+                <a class="btn btn-outline" href="#store">Browse</a>
+              </div>
+            </header>
+
+            <section class="hero">
+              <span class="pill">Demo Mode - Safe</span>
+              <h1>Windows-Style Game Store and Utilities Hub</h1>
+              <p class="hero-copy">
+                This version has real desktop shell styling like Windows: framed window chrome, side navigation,
+                and a bottom taskbar. Every "Download" button is still demo-only.
+              </p>
+
+              <div class="stats" id="heroStats">
+                <div class="stat"><b id="statItems">0</b><span>Total Listings</span></div>
+                <div class="stat"><b id="statGames">0</b><span>Games</span></div>
+                <div class="stat"><b id="statApps">0</b><span>Windows Stuff</span></div>
+                <div class="stat"><b>Free</b><span>No Paid Links</span></div>
+              </div>
+            </section>
+
+            <section class="panel" id="store">
+              <h2>Store Explorer</h2>
+
+              <div class="controls">
+                <div class="field">
+                  <label for="searchInput">Search Name / Genre</label>
+                  <input id="searchInput" class="input" type="text" placeholder="Try: racing, utility, survival" />
+                </div>
+                <div class="field">
+                  <label for="typeSelect">Type</label>
+                  <select id="typeSelect" class="select">
+                    <option value="all">All</option>
+                    <option value="game">Games</option>
+                    <option value="app">Windows Stuff</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sortSelect">Sort</label>
+                  <select id="sortSelect" class="select">
+                    <option value="featured">Featured</option>
+                    <option value="alpha">A-Z</option>
+                    <option value="ramLow">Low RAM</option>
+                    <option value="playersHigh">Most Players</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="modeSelect">Mode</label>
+                  <select id="modeSelect" class="select">
+                    <option value="all">All Modes</option>
+                    <option value="single">Single Player</option>
+                    <option value="online-multi">Online Multiplayer</option>
+                    <option value="local-multi">Local Multiplayer</option>
+                    <option value="co-op">Co-op</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>&nbsp;</label>
+                  <button id="resetFilters" class="btn btn-outline">Reset Filters</button>
+                </div>
+              </div>
+
+              <div class="tabs" id="tabs"></div>
+
+              <div class="meta-row">
+                <div id="resultCount">0 items shown</div>
+                <div>Downloads are simulated in demo mode only.</div>
+              </div>
+
+              <div class="cards" id="cards"></div>
+            </section>
+
+            <section class="mega-grid">
+              <article class="panel">
+                <h2>Multiplayer Control Center</h2>
+                <div class="multi-columns">
+                  <div>
+                    <h3>Online Multiplayer Games</h3>
+                    <div class="compact-list" id="onlineList"></div>
+                  </div>
+                  <div>
+                    <h3>Local Multiplayer Games</h3>
+                    <div class="compact-list" id="localList"></div>
+                  </div>
+                </div>
+              </article>
+              <article class="panel">
+                <h2>Party Lobby</h2>
+                <p class="hero-copy">Create or join a fake lobby for demo gameplay matchmaking.</p>
+                <div class="lobby-tools">
+                  <button class="btn btn-primary" id="createLobbyBtn">Create Lobby</button>
+                  <button class="btn btn-outline" id="joinLobbyBtn">Join With Code</button>
+                  <button class="btn btn-outline" id="quickMatchBtn">Quick Match</button>
+                </div>
+                <div class="queue-wrap" id="lobbyFeed"></div>
+              </article>
+            </section>
+
+            <section class="mega-grid">
+              <article class="panel">
+                <h2>Download Queue (Demo)</h2>
+                <div class="lobby-tools">
+                  <button class="btn btn-outline" id="clearQueueBtn">Clear Queue</button>
+                  <button class="btn btn-outline" id="fillQueueBtn">Auto Fill Queue</button>
+                </div>
+                <div class="queue-wrap" id="queueList"></div>
+              </article>
+              <article class="panel">
+                <h2>Multiplayer Leaderboard</h2>
+                <table class="leaderboard">
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Game</th>
+                      <th>Mode</th>
+                      <th>Players</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaderRows"></tbody>
+                </table>
+              </article>
+            </section>
+
+            <section class="extra">
+              <article class="panel">
+                <h2>Windows Spotlight</h2>
+                <div class="list" id="spotlight"></div>
+              </article>
+
+              <article class="panel">
+                <h2>Quick FAQ</h2>
+                <div class="list">
+                  <div class="faq-item open">
+                    <button class="faq-btn">Are these real downloadable files?</button>
+                    <div class="faq-content">No. This project is intentionally fake-download demo UI only.</div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-btn">Can this be turned into a real download store?</button>
+                    <div class="faq-content">Yes. We can connect real file URLs, backend auth, and analytics later.</div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-btn">Does this work on phone and desktop?</button>
+                    <div class="faq-content">Yes. The layout is responsive and optimized for both.</div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <p class="footer">
+              WinDrop Pro Demo - no payment required, no real installs, all buttons are safe test actions.
+            </p>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <footer class="taskbar">
+      <div class="task-left">
+        <div class="task-app">W11</div>
+      </div>
+      <div class="task-center">
+        <button class="start-btn" id="startButton">WIN</button>
+        <div class="task-app active">STORE</div>
+        <div class="task-app">WEB</div>
+        <div class="task-app">GAMES</div>
+        <div class="task-app">TOOLS</div>
+      </div>
+      <div class="task-right">
+        <div class="task-app">NTF</div>
+        <div class="task-clock" id="taskClock">--:--</div>
+      </div>
+    </footer>
+  </div>
+
+  <section class="start-menu" id="startMenu" aria-hidden="true">
+    <div class="start-head">Pinned</div>
+    <div class="start-grid">
+      <div class="start-tile">Store</div>
+      <div class="start-tile">Xbox</div>
+      <div class="start-tile">Edge</div>
+      <div class="start-tile">Settings</div>
+      <div class="start-tile">Files</div>
+      <div class="start-tile">Photos</div>
+      <div class="start-tile">Tools</div>
+      <div class="start-tile">Downloads</div>
+    </div>
+  </section>
+
+  <section class="modal" id="downloadModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Preparing download...</h3>
+      <p class="modal-line" id="modalLine">Starting simulation...</p>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px;">
+        <button class="btn btn-outline" id="modalClose">Close</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const taskClock = document.getElementById("taskClock");
+    const startButton = document.getElementById("startButton");
+    const startMenu = document.getElementById("startMenu");
+
+    function updateClock() {
+      const now = new Date();
+      const time = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      taskClock.textContent = time;
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
+    startButton.addEventListener("click", event => {
+      event.stopPropagation();
+      const isOpen = startMenu.classList.toggle("show");
+      startMenu.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    });
+    document.addEventListener("click", event => {
+      if (!startMenu.classList.contains("show")) return;
+      if (startMenu.contains(event.target) || startButton.contains(event.target)) return;
+      startMenu.classList.remove("show");
+      startMenu.setAttribute("aria-hidden", "true");
+    });
+    startMenu.addEventListener("click", event => {
+      const tile = event.target.closest(".start-tile");
+      if (!tile) return;
+      showToast(`${tile.textContent}: opened in demo mode.`);
+      startMenu.classList.remove("show");
+      startMenu.setAttribute("aria-hidden", "true");
+    });
+    const library = [
+      {
+        id: "apex7",
+        title: "Apex 7 Arena",
+        type: "game",
+        category: "Shooter",
+        badge: "Featured",
+        summary: "Fast arena shooter inspired by classic LAN competition vibes.",
+        windows: "Windows 10/11",
+        size: "9.8 GB",
+        ram: 8,
+        gpu: "GTX 1060",
+        players: 20,
+        modes: ["online-multi", "co-op"],
+        tags: ["multiplayer", "fps", "competitive"]
+      },
+      {
+        id: "racingwave",
+        title: "Racing Wave",
+        type: "game",
+        category: "Racing",
+        badge: "Trending",
+        summary: "Arcade-style street races and drift tracks with neon city maps.",
+        windows: "Windows 10/11",
+        size: "6.2 GB",
+        ram: 6,
+        gpu: "GTX 970",
+        players: 12,
+        modes: ["online-multi", "local-multi"],
+        tags: ["cars", "arcade", "controller"]
+      },
+      {
+        id: "mystic",
+        title: "Mystic Survival",
+        type: "game",
+        category: "Adventure",
+        badge: "New",
+        summary: "Explore ruined zones, gather supplies, and survive weather storms.",
+        windows: "Windows 10/11",
+        size: "4.7 GB",
+        ram: 4,
+        gpu: "GTX 760",
+        players: 4,
+        modes: ["single", "co-op"],
+        tags: ["survival", "story", "single-player"]
+      },
+      {
+        id: "hyperchess",
+        title: "Hyper Chess 3D",
+        type: "game",
+        category: "Strategy",
+        badge: "Classic",
+        summary: "Modern 3D chess platform with tournaments and replay modes.",
+        windows: "Windows 10/11",
+        size: "1.1 GB",
+        ram: 2,
+        gpu: "Integrated",
+        players: 2,
+        modes: ["single", "local-multi", "online-multi"],
+        tags: ["strategy", "board", "ranked"]
+      },
+      {
+        id: "towerforge",
+        title: "Tower Forge",
+        type: "game",
+        category: "Strategy",
+        badge: "Editor",
+        summary: "Build and test custom tower-defense levels with map editor tools.",
+        windows: "Windows 10/11",
+        size: "2.8 GB",
+        ram: 4,
+        gpu: "GTX 750",
+        players: 4,
+        modes: ["single", "co-op"],
+        tags: ["tower-defense", "maps", "creative"]
+      },
+      {
+        id: "arenaops",
+        title: "Arena Ops 2044",
+        type: "game",
+        category: "Shooter",
+        badge: "Esports",
+        summary: "5v5 tactical shooter with ladders, ranked play, and LAN support.",
+        windows: "Windows 10/11",
+        size: "11.4 GB",
+        ram: 8,
+        gpu: "RTX 2060",
+        players: 10,
+        modes: ["online-multi", "local-multi"],
+        tags: ["tactical", "esports", "lan"]
+      },
+      {
+        id: "streetsiege",
+        title: "Street Siege Rivals",
+        type: "game",
+        category: "Fighting",
+        badge: "Hot",
+        summary: "Arcade fighter with rollback netcode and couch versus mode.",
+        windows: "Windows 10/11",
+        size: "7.3 GB",
+        ram: 6,
+        gpu: "GTX 1050",
+        players: 2,
+        modes: ["online-multi", "local-multi"],
+        tags: ["fighting", "versus", "arcade"]
+      },
+      {
+        id: "citycraft",
+        title: "City Craft Sim",
+        type: "game",
+        category: "Simulation",
+        badge: "Builder",
+        summary: "City simulation sandbox with asynchronous multiplayer trading.",
+        windows: "Windows 10/11",
+        size: "5.4 GB",
+        ram: 8,
+        gpu: "GTX 960",
+        players: 8,
+        modes: ["single", "online-multi"],
+        tags: ["city", "builder", "simulation"]
+      },
+      {
+        id: "skyraid",
+        title: "SkyRaid Squadron",
+        type: "game",
+        category: "Action",
+        badge: "Co-op",
+        summary: "Air combat missions with drop-in co-op and challenge raids.",
+        windows: "Windows 10/11",
+        size: "8.1 GB",
+        ram: 8,
+        gpu: "GTX 1660",
+        players: 6,
+        modes: ["co-op", "online-multi"],
+        tags: ["air", "missions", "co-op"]
+      },
+      {
+        id: "pixelparty",
+        title: "Pixel Party Bash",
+        type: "game",
+        category: "Party",
+        badge: "Family",
+        summary: "Fast mini-games built for couch play, tournaments, and streamers.",
+        windows: "Windows 10/11",
+        size: "2.4 GB",
+        ram: 4,
+        gpu: "Integrated",
+        players: 8,
+        modes: ["local-multi", "online-multi"],
+        tags: ["party", "minigames", "family"]
+      },
+      {
+        id: "kartx",
+        title: "Kart X Turbo",
+        type: "game",
+        category: "Racing",
+        badge: "Split-Screen",
+        summary: "Arcade kart racer with 4-player split-screen support.",
+        windows: "Windows 10/11",
+        size: "3.8 GB",
+        ram: 4,
+        gpu: "GTX 750",
+        players: 4,
+        modes: ["local-multi", "online-multi"],
+        tags: ["kart", "split-screen", "racing"]
+      },
+      {
+        id: "dungeoncoders",
+        title: "Dungeon Coders",
+        type: "game",
+        category: "RPG",
+        badge: "Indie",
+        summary: "Action RPG with couch co-op plus online quest matchmaking.",
+        windows: "Windows 10/11",
+        size: "5.6 GB",
+        ram: 6,
+        gpu: "GTX 970",
+        players: 4,
+        modes: ["co-op", "local-multi", "online-multi"],
+        tags: ["rpg", "loot", "co-op"]
+      },
+      {
+        id: "soccerrush",
+        title: "Soccer Rush Arena",
+        type: "game",
+        category: "Sports",
+        badge: "Season",
+        summary: "Arcade soccer action with clubs, tournaments, and couch leagues.",
+        windows: "Windows 10/11",
+        size: "6.9 GB",
+        ram: 6,
+        gpu: "GTX 1060",
+        players: 10,
+        modes: ["online-multi", "local-multi"],
+        tags: ["sports", "soccer", "team"]
+      },
+      {
+        id: "galaxyduel",
+        title: "Galaxy Duel Cards",
+        type: "game",
+        category: "Strategy",
+        badge: "Deck",
+        summary: "Competitive card duels with ranked seasons and private matches.",
+        windows: "Windows 10/11",
+        size: "1.9 GB",
+        ram: 4,
+        gpu: "Integrated",
+        players: 2,
+        modes: ["online-multi", "single"],
+        tags: ["cards", "deck", "ranked"]
+      },
+      {
+        id: "mechforge",
+        title: "Mech Forge Clash",
+        type: "game",
+        category: "Action",
+        badge: "New",
+        summary: "Customize mechs and battle in objective-focused arenas.",
+        windows: "Windows 10/11",
+        size: "10.7 GB",
+        ram: 8,
+        gpu: "RTX 2060",
+        players: 12,
+        modes: ["online-multi", "co-op"],
+        tags: ["mech", "action", "objective"]
+      },
+      {
+        id: "roguelab",
+        title: "Rogue Lab Trials",
+        type: "game",
+        category: "Adventure",
+        badge: "Procedural",
+        summary: "Randomized dungeon runs with optional co-op challenge mode.",
+        windows: "Windows 10/11",
+        size: "3.3 GB",
+        ram: 4,
+        gpu: "GTX 760",
+        players: 3,
+        modes: ["single", "co-op"],
+        tags: ["roguelike", "dungeons", "runs"]
+      },
+      {
+        id: "farmcoop",
+        title: "Farm Co-op Valley",
+        type: "game",
+        category: "Simulation",
+        badge: "Relax",
+        summary: "Build farms together online or split resources in local co-op.",
+        windows: "Windows 10/11",
+        size: "2.7 GB",
+        ram: 4,
+        gpu: "Integrated",
+        players: 4,
+        modes: ["co-op", "online-multi", "local-multi"],
+        tags: ["farming", "co-op", "casual"]
+      },
+      {
+        id: "brawldistrict",
+        title: "Brawl District",
+        type: "game",
+        category: "Fighting",
+        badge: "Arcade",
+        summary: "Tag-team fighter with training room and couch tournament tools.",
+        windows: "Windows 10/11",
+        size: "4.9 GB",
+        ram: 6,
+        gpu: "GTX 970",
+        players: 2,
+        modes: ["local-multi", "online-multi"],
+        tags: ["fighting", "tag", "combo"]
+      },
+      {
+        id: "lanstorm",
+        title: "LAN Storm Classic",
+        type: "game",
+        category: "Shooter",
+        badge: "LAN",
+        summary: "Retro shooter built for LAN events and quick local server setup.",
+        windows: "Windows 10/11",
+        size: "2.1 GB",
+        ram: 2,
+        gpu: "Integrated",
+        players: 16,
+        modes: ["local-multi", "online-multi"],
+        tags: ["retro", "lan", "arena"]
+      },
+      {
+        id: "skiheroes",
+        title: "Ski Heroes X",
+        type: "game",
+        category: "Sports",
+        badge: "Winter",
+        summary: "Snow racing and trick competitions with online leaderboards.",
+        windows: "Windows 10/11",
+        size: "3.2 GB",
+        ram: 4,
+        gpu: "GTX 750",
+        players: 8,
+        modes: ["online-multi", "local-multi"],
+        tags: ["ski", "sports", "tricks"]
+      },
+      {
+        id: "powertoys",
+        title: "PowerToys Suite",
+        type: "app",
+        category: "Productivity",
+        badge: "Recommended",
+        summary: "Window snapping, launcher tools, and keyboard workflow boosts.",
+        windows: "Windows 10/11",
+        size: "430 MB",
+        ram: 2,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["utility", "multitask", "workflow"]
+      },
+      {
+        id: "defenderkit",
+        title: "Defender Toolkit",
+        type: "app",
+        category: "Security",
+        badge: "Safe",
+        summary: "Scan scheduler UI and system security dashboard mock package.",
+        windows: "Windows 10/11",
+        size: "1.2 GB",
+        ram: 3,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["security", "scan", "protection"]
+      },
+      {
+        id: "paintnote",
+        title: "Paint + Notepad Plus",
+        type: "app",
+        category: "Creativity",
+        badge: "Classic+",
+        summary: "Simple sketching, note files, and quick clipboard shortcuts.",
+        windows: "Windows 10/11",
+        size: "580 MB",
+        ram: 2,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["notes", "drawing", "lightweight"]
+      },
+      {
+        id: "mediahub",
+        title: "Media Hub X",
+        type: "app",
+        category: "Media",
+        badge: "HD",
+        summary: "Video and music organizer with mini player and playlist tiles.",
+        windows: "Windows 10/11",
+        size: "2.1 GB",
+        ram: 4,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["video", "audio", "library"]
+      },
+      {
+        id: "drivercheck",
+        title: "Driver Check Center",
+        type: "app",
+        category: "System",
+        badge: "System",
+        summary: "Hardware overview and update monitor style dashboard.",
+        windows: "Windows 10/11",
+        size: "690 MB",
+        ram: 2,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["drivers", "hardware", "monitor"]
+      },
+      {
+        id: "xcapture",
+        title: "XCapture Studio",
+        type: "app",
+        category: "Media",
+        badge: "Creator",
+        summary: "Gameplay capture and stream scene manager with shortcuts.",
+        windows: "Windows 10/11",
+        size: "1.6 GB",
+        ram: 6,
+        gpu: "GTX 970",
+        players: 1,
+        modes: ["single"],
+        tags: ["capture", "stream", "overlay"]
+      },
+      {
+        id: "voiceparty",
+        title: "Voice Party Chat",
+        type: "app",
+        category: "Communication",
+        badge: "Voice",
+        summary: "Low-latency voice rooms for co-op and multiplayer squads.",
+        windows: "Windows 10/11",
+        size: "900 MB",
+        ram: 3,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["chat", "voice", "party"]
+      },
+      {
+        id: "matchboard",
+        title: "Matchboard Tracker",
+        type: "app",
+        category: "System",
+        badge: "Stats",
+        summary: "Track multiplayer sessions, win rates, and team activity.",
+        windows: "Windows 10/11",
+        size: "800 MB",
+        ram: 3,
+        gpu: "Any",
+        players: 1,
+        modes: ["single"],
+        tags: ["stats", "tracker", "esports"]
+      }
+    ];
+
+    const state = {
+      search: "",
+      type: "all",
+      sort: "featured",
+      tab: "all",
+      mode: "all"
+    };
+
+    const queueState = [];
+    const lobbyState = [];
+
+    const cardsEl = document.getElementById("cards");
+    const tabsEl = document.getElementById("tabs");
+    const searchInput = document.getElementById("searchInput");
+    const typeSelect = document.getElementById("typeSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const modeSelect = document.getElementById("modeSelect");
+    const resetFilters = document.getElementById("resetFilters");
+    const resultCount = document.getElementById("resultCount");
+    const spotlightEl = document.getElementById("spotlight");
+    const toastEl = document.getElementById("toast");
+    const queueList = document.getElementById("queueList");
+    const onlineList = document.getElementById("onlineList");
+    const localList = document.getElementById("localList");
+    const leaderRows = document.getElementById("leaderRows");
+    const lobbyFeed = document.getElementById("lobbyFeed");
+
+    const modal = document.getElementById("downloadModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalLine = document.getElementById("modalLine");
+    const progressBar = document.getElementById("progressBar");
+    const modalClose = document.getElementById("modalClose");
+
+    const statItems = document.getElementById("statItems");
+    const statGames = document.getElementById("statGames");
+    const statApps = document.getElementById("statApps");
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function modeLabel(mode) {
+      if (mode === "single") return "Single";
+      if (mode === "online-multi") return "Online MP";
+      if (mode === "local-multi") return "Local MP";
+      if (mode === "co-op") return "Co-op";
+      return mode;
+    }
+
+    function getCategories() {
+      const cats = new Set();
+      library.forEach(item => cats.add(item.category));
+      return ["all", ...Array.from(cats).sort((a, b) => a.localeCompare(b))];
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      const categories = getCategories();
+      categories.forEach(cat => {
+        const button = document.createElement("button");
+        button.className = "tab" + (state.tab === cat ? " active" : "");
+        button.textContent = cat === "all" ? "All Categories" : cat;
+        button.addEventListener("click", () => {
+          state.tab = cat;
+          renderTabs();
+          renderCards();
+        });
+        tabsEl.appendChild(button);
+      });
+    }
+
+    function passesSearch(item) {
+      if (!state.search) return true;
+      const q = state.search.toLowerCase();
+      const blob = [
+        item.title,
+        item.category,
+        item.summary,
+        ...item.tags,
+        ...item.modes
+      ].join(" ").toLowerCase();
+      return blob.includes(q);
+    }
+
+    function passesType(item) {
+      return state.type === "all" || item.type === state.type;
+    }
+
+    function passesTab(item) {
+      return state.tab === "all" || item.category === state.tab;
+    }
+
+    function passesMode(item) {
+      return state.mode === "all" || item.modes.includes(state.mode);
+    }
+
+    function sortItems(items) {
+      const output = [...items];
+      if (state.sort === "alpha") {
+        output.sort((a, b) => a.title.localeCompare(b.title));
+      } else if (state.sort === "ramLow") {
+        output.sort((a, b) => a.ram - b.ram || a.title.localeCompare(b.title));
+      } else if (state.sort === "playersHigh") {
+        output.sort((a, b) => b.players - a.players || a.title.localeCompare(b.title));
+      } else {
+        output.sort((a, b) => {
+          const rankA = a.badge === "Featured" ? -1 : 0;
+          const rankB = b.badge === "Featured" ? -1 : 0;
+          return rankA - rankB || a.title.localeCompare(b.title);
+        });
+      }
+      return output;
+    }
+
+    function getFilteredItems() {
+      const filtered = library
+        .filter(passesSearch)
+        .filter(passesType)
+        .filter(passesTab)
+        .filter(passesMode);
+      return sortItems(filtered);
+    }
+
+    function coverLabel(item) {
+      return item.title
+        .split(" ")
+        .map(part => part[0])
+        .join("")
+        .slice(0, 3)
+        .toUpperCase();
+    }
+
+    function cardTemplate(item) {
+      const kind = item.type === "game" ? "Game" : "Windows";
+      const tags = item.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
+      const modes = item.modes.map(mode => `<span class="mode-pill">${modeLabel(mode)}</span>`).join("");
+      return `
+        <article class="card">
+          <div class="cover">
+            ${coverLabel(item)}
+            <small>${item.badge}</small>
+          </div>
+          <div class="body">
+            <h3>${item.title}</h3>
+            <div class="desc">${item.summary}</div>
+            <div class="tagline">
+              <span class="tag">${kind}</span>
+              <span class="tag">${item.category}</span>
+              ${tags}
+            </div>
+            <div class="tagline">${modes}</div>
+            <div class="sys">
+              <div>System: ${item.windows}</div>
+              <div>Size: ${item.size} | RAM: ${item.ram} GB | GPU: ${item.gpu} | Players: ${item.players}</div>
+            </div>
+            <div class="actions">
+              <button class="btn-mini btn-fake" data-download="${item.id}">Download For Windows</button>
+              <button class="btn-mini btn-info" data-preview="${item.id}">Preview</button>
+              <button class="btn-mini btn-ghost" data-copy="${item.id}">Copy Name</button>
+              <button class="btn-mini btn-ghost" data-queue="${item.id}">Add Queue</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCards() {
+      const items = getFilteredItems();
+      cardsEl.innerHTML = items.map(cardTemplate).join("");
+      resultCount.textContent = `${items.length} item${items.length === 1 ? "" : "s"} shown`;
+      bindCardEvents();
+    }
+
+    function renderSpotlight() {
+      const top = [...library]
+        .sort((a, b) => b.players - a.players || a.title.localeCompare(b.title))
+        .slice(0, 6);
+
+      spotlightEl.innerHTML = top.map(item => {
+        const statusClass = item.type === "game" ? "ok" : "warn";
+        const statusText = item.type === "game" ? `${item.players}P Active` : "Utility Pack";
+        return `
+          <div class="row">
+            <div>
+              <b>${item.title}</b>
+              <small>${item.category} - ${item.windows}</small>
+            </div>
+            <span class="status ${statusClass}">${statusText}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderModePanels() {
+      const online = library
+        .filter(item => item.type === "game" && item.modes.includes("online-multi"))
+        .sort((a, b) => b.players - a.players)
+        .slice(0, 8);
+      const local = library
+        .filter(item => item.type === "game" && item.modes.includes("local-multi"))
+        .sort((a, b) => b.players - a.players)
+        .slice(0, 8);
+
+      onlineList.innerHTML = online.map(item => `
+        <div class="compact-item">
+          <b>${item.title}</b>
+          <small>${item.category} | ${item.players} players | ${item.size}</small>
+        </div>
+      `).join("");
+
+      localList.innerHTML = local.map(item => `
+        <div class="compact-item">
+          <b>${item.title}</b>
+          <small>Local mode | ${item.players} players | ${item.size}</small>
+        </div>
+      `).join("");
+    }
+
+    function renderLeaderboard() {
+      const ranked = library
+        .filter(item => item.type === "game")
+        .sort((a, b) => b.players - a.players)
+        .slice(0, 10);
+
+      leaderRows.innerHTML = ranked.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${item.title}</td>
+          <td>${item.modes.map(modeLabel).join(", ")}</td>
+          <td>${item.players}</td>
+        </tr>
+      `).join("");
+    }
+
+    function addQueue(item, status) {
+      queueState.unshift({
+        id: item.id + "-" + Date.now(),
+        title: item.title,
+        status: status || "Queued"
+      });
+      if (queueState.length > 14) {
+        queueState.length = 14;
+      }
+      renderQueue();
+    }
+
+    function renderQueue() {
+      if (!queueState.length) {
+        queueList.innerHTML = `<div class="queue-item"><span>No items in queue.</span><span class="queue-status">Idle</span></div>`;
+        return;
+      }
+      queueList.innerHTML = queueState.map(entry => `
+        <div class="queue-item">
+          <span>${entry.title}</span>
+          <span class="queue-status">${entry.status}</span>
+        </div>
+      `).join("");
+    }
+
+    function addLobbyMessage(text) {
+      lobbyState.unshift({ text, time: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) });
+      if (lobbyState.length > 8) {
+        lobbyState.length = 8;
+      }
+      renderLobbyFeed();
+    }
+
+    function renderLobbyFeed() {
+      if (!lobbyState.length) {
+        lobbyFeed.innerHTML = `<div class="queue-item"><span>No lobby events yet.</span><span class="queue-status">Waiting</span></div>`;
+        return;
+      }
+      lobbyFeed.innerHTML = lobbyState.map(entry => `
+        <div class="queue-item">
+          <span>${entry.text}</span>
+          <span class="queue-status">${entry.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function animateFakeDownload(item) {
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      modalTitle.textContent = `Preparing ${item.title}`;
+      modalLine.textContent = "Checking compatibility with Windows 10/11...";
+      progressBar.style.width = "0%";
+      addQueue(item, "Preparing");
+
+      const steps = [
+        { pct: 16, line: "Validating package signature...", queue: "Verifying" },
+        { pct: 31, line: "Allocating temporary cache...", queue: "Caching" },
+        { pct: 58, line: "Simulating download blocks...", queue: "Downloading" },
+        { pct: 79, line: "Building multiplayer modules...", queue: "Installing" },
+        { pct: 100, line: "Done. Demo completed (no file downloaded).", queue: "Completed (Demo)" }
+      ];
+
+      let i = 0;
+      clearInterval(window.__downloadTimer);
+      window.__downloadTimer = setInterval(() => {
+        if (i >= steps.length) {
+          clearInterval(window.__downloadTimer);
+          showToast(`${item.title}: demo download completed safely.`);
+          return;
+        }
+        const step = steps[i];
+        progressBar.style.width = `${step.pct}%`;
+        modalLine.textContent = step.line;
+        if (queueState[0]) {
+          queueState[0].status = step.queue;
+          renderQueue();
+        }
+        i += 1;
+      }, 520);
+    }
+
+    function closeModal() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+      clearInterval(window.__downloadTimer);
+    }
+
+    function bindCardEvents() {
+      document.querySelectorAll("[data-download]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-download");
+          const item = library.find(x => x.id === id);
+          if (!item) return;
+          animateFakeDownload(item);
+        });
+      });
+
+      document.querySelectorAll("[data-preview]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-preview");
+          const item = library.find(x => x.id === id);
+          if (!item) return;
+          showToast(`${item.title}: preview panel coming soon.`);
+        });
+      });
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-copy");
+          const item = library.find(x => x.id === id);
+          if (!item) return;
+          try {
+            await navigator.clipboard.writeText(item.title);
+            showToast(`Copied: ${item.title}`);
+          } catch {
+            showToast("Clipboard blocked. Copy manually from the card title.");
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-queue]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-queue");
+          const item = library.find(x => x.id === id);
+          if (!item) return;
+          addQueue(item, "Queued");
+          showToast(`${item.title}: added to queue.`);
+        });
+      });
+    }
+
+    function bindTopLevelEvents() {
+      searchInput.addEventListener("input", () => {
+        state.search = searchInput.value.trim();
+        renderCards();
+      });
+
+      typeSelect.addEventListener("change", () => {
+        state.type = typeSelect.value;
+        renderCards();
+      });
+
+      sortSelect.addEventListener("change", () => {
+        state.sort = sortSelect.value;
+        renderCards();
+      });
+
+      modeSelect.addEventListener("change", () => {
+        state.mode = modeSelect.value;
+        renderCards();
+      });
+
+      resetFilters.addEventListener("click", () => {
+        state.search = "";
+        state.type = "all";
+        state.sort = "featured";
+        state.tab = "all";
+        state.mode = "all";
+        searchInput.value = "";
+        typeSelect.value = "all";
+        sortSelect.value = "featured";
+        modeSelect.value = "all";
+        renderTabs();
+        renderCards();
+      });
+
+      document.getElementById("copyPageLink").addEventListener("click", async () => {
+        const url = window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast(`Link copied: ${url}`);
+        } catch {
+          showToast("Could not copy link automatically. Use browser address bar.");
+        }
+      });
+
+      document.getElementById("createLobbyBtn").addEventListener("click", () => {
+        addLobbyMessage("Lobby created with code W11-" + Math.floor(1000 + Math.random() * 9000));
+        showToast("Lobby created in demo mode.");
+      });
+
+      document.getElementById("joinLobbyBtn").addEventListener("click", () => {
+        addLobbyMessage("Joined lobby using demo code.");
+        showToast("Joined a fake lobby.");
+      });
+
+      document.getElementById("quickMatchBtn").addEventListener("click", () => {
+        const pool = library.filter(item => item.type === "game" && item.modes.includes("online-multi"));
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        addLobbyMessage(`Quick Match found for ${pick.title}`);
+        showToast(`Match found: ${pick.title}`);
+      });
+
+      document.getElementById("clearQueueBtn").addEventListener("click", () => {
+        queueState.length = 0;
+        renderQueue();
+        showToast("Queue cleared.");
+      });
+
+      document.getElementById("fillQueueBtn").addEventListener("click", () => {
+        const picks = library.filter(item => item.type === "game").slice(0, 5);
+        picks.forEach(item => addQueue(item, "Queued"));
+        showToast("Queue auto-filled.");
+      });
+
+      modalClose.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", event => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.querySelectorAll(".faq-btn").forEach(button => {
+        button.addEventListener("click", () => {
+          const item = button.closest(".faq-item");
+          if (!item) return;
+          item.classList.toggle("open");
+        });
+      });
+    }
+
+    function renderStats() {
+      const total = library.length;
+      const games = library.filter(item => item.type === "game").length;
+      const apps = total - games;
+      statItems.textContent = String(total);
+      statGames.textContent = String(games);
+      statApps.textContent = String(apps);
+    }
+
+    function init() {
+      renderStats();
+      renderTabs();
+      renderCards();
+      renderSpotlight();
+      renderModePanels();
+      renderLeaderboard();
+      renderQueue();
+      renderLobbyFeed();
+      bindTopLevelEvents();
+      addLobbyMessage("Welcome to multiplayer control center.");
+    }
+
+    init();
+  </script>
+</body>
+</html>
